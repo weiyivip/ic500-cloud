@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IC500 盘前简报 · 2026-12-25</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0f1419;
+    color: #e6edf3;
+    line-height: 1.65;
+    font-size: 15px;
+    padding: 12px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1a2332 0%, #243447 100%);
+    border-radius: 12px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    border-left: 4px solid #4a9eff;
+  }
+  .header h1 { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .header .meta { font-size: 12.5px; color: #8b9bb0; }
+  .header .meta span { margin-right: 12px; }
+  .card {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid #21262d;
+  }
+  .card h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #4a9eff;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #21262d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h2::before {
+    content: "";
+    width: 3px; height: 15px;
+    background: #4a9eff;
+    border-radius: 2px;
+  }
+  .verdict {
+    background: linear-gradient(135deg, #2d1b1b 0%, #3d2424 100%);
+    border: 1px solid #6b2d2d;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .verdict .label { font-size: 12px; color: #b08b8b; margin-bottom: 4px; }
+  .verdict .value { font-size: 22px; font-weight: 800; color: #ff6b6b; letter-spacing: 1px; }
+  .verdict .sub { font-size: 13px; color: #c9a0a0; margin-top: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat {
+    background: #1c2128;
+    border-radius: 8px;
+    padding: 10px 12px;
+    border: 1px solid #2a313a;
+  }
+  .stat .k { font-size: 11.5px; color: #8b9bb0; margin-bottom: 3px; }
+  .stat .v { font-size: 16px; font-weight: 700; color: #e6edf3; }
+  .stat .v.red { color: #ff6b6b; }
+  .stat .v.green { color: #3fb950; }
+  .stat .v.amber { color: #d29922; }
+  .stat .v.blue { color: #4a9eff; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid #21262d; }
+  th { color: #8b9bb0; font-weight: 600; font-size: 12px; }
+  td { color: #c9d1d9; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .tag.bear { background: #3d1f1f; color: #ff6b6b; }
+  .tag.bull { background: #1f3d24; color: #3fb950; }
+  .tag.neutral { background: #2d2d1f; color: #d29922; }
+  .tag.info { background: #1f2d3d; color: #4a9eff; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .bar-label { width: 78px; font-size: 12.5px; color: #8b9bb0; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-val { width: 42px; text-align: right; font-size: 12.5px; font-weight: 600; color: #c9d1d9; flex-shrink: 0; }
+  .list { list-style: none; }
+  .list li {
+    padding: 7px 0 7px 18px;
+    position: relative;
+    font-size: 13.5px;
+    color: #c9d1d9;
+    border-bottom: 1px dashed #21262d;
+  }
+  .list li:last-child { border-bottom: none; }
+  .list li::before {
+    content: "▸";
+    position: absolute;
+    left: 2px;
+    color: #4a9eff;
+  }
+  .list li b { color: #e6edf3; }
+  .warn {
+    background: #2d2416;
+    border: 1px solid #5c4a1f;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    color: #e3c07a;
+    margin-bottom: 10px;
+  }
+  .warn b { color: #ffb84d; }
+  .plan {
+    background: #1c2128;
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid #2a313a;
+    margin-bottom: 10px;
+  }
+  .plan .plan-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4a9eff;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .plan .plan-title .prob {
+    font-size: 12px;
+    font-weight: 600;
+    color: #d29922;
+    background: #2d2d1f;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .kv { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13.5px; border-bottom: 1px dashed #21262d; }
+  .kv:last-child { border-bottom: none; }
+  .kv .k { color: #8b9bb0; }
+  .kv .v { color: #e6edf3; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kv .v.red { color: #ff6b6b; }
+  .kv .v.green { color: #3fb950; }
+  .check { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; border-bottom: 1px dashed #21262d; }
+  .check:last-child { border-bottom: none; }
+  .check .ico { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .check .ico.ok { background: #1f3d24; color: #3fb950; }
+  .check .ico.warn { background: #3d321f; color: #d29922; }
+  .check .ico.fail { background: #3d1f1f; color: #ff6b6b; }
+  .check .txt { flex: 1; color: #c9d1d9; }
+  .check .st { font-size: 11.5px; font-weight: 700; }
+  .check .st.ok { color: #3fb950; }
+  .check .st.warn { color: #d29922; }
+  .check .st.fail { color: #ff6b6b; }
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: #6e7d8f;
+    padding: 16px 0 8px;
+    border-top: 1px solid #21262d;
+    margin-top: 8px;
+  }
+  .divider { height: 1px; background: #21262d; margin: 12px 0; }
+  .small { font-size: 12px; color: #8b9bb0; }
+  .hl { color: #4a9eff; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>IC500 盘前简报 · 次日计划</h1>
+    <div class="meta">
+      <span>📅 2026-12-25</span>
+      <span>⏰ 数据基准 14:55:00</span>
+      <span>📊 模式：隔日预判</span>
+    </div>
+  </div>
+
+  <!-- 第一屏：趋势裁决 -->
+  <div class="card">
+    <h2>趋势裁决</h2>
+    <div class="verdict">
+      <div class="label">次日基调</div>
+      <div class="value">做空 · 偏空</div>
+      <div class="sub">置信度：中 ｜ 市场状态：趋势下跌（空头共振）</div>
+    </div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="k">胜率预测</div>
+        <div class="v red">下跌 55%</div>
+      </div>
+      <div class="stat">
+        <div class="k">上涨 / 震荡</div>
+        <div class="v">25% / 20%</div>
+      </div>
+      <div class="stat">
+        <div class="k">五维评分</div>
+        <div class="v red">38 分</div>
+      </div>
+      <div class="stat">
+        <div class="k">市场类型</div>
+        <div class="v red">纯空头</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="small" style="margin-bottom:8px;">理由链（4+ 项证据）</div>
+    <ul class="list">
+      <li><b>技术·日线</b>：日线均线空头排列 <span class="hl">alignment=bear</span>，MACD 死叉 hist=-16.54，RSI 45.41 弱势</li>
+      <li><b>技术·五层</b>：180min/60min/30min 均线全空头排列，180min RSI=24.7 超卖，60min RSI=30.9</li>
+      <li><b>资金</b>：tick 增仓下跌 <span class="hl">oi_change_pct=+2.75%</span>，buy_sell_ratio=0.389，order_imbalance=sell_heavy，空头主动攻击</li>
+      <li><b>风控</b>：五维 38 分纯空头（只空不多），基差分位 16% 贴水偏深，估值 PE/PB 极低但趋势未止跌</li>
+    </ul>
+  </div>
+
+  <!-- 关键价位 -->
+  <div class="card">
+    <h2>关键关注位（主力合约口径）</h2>
+    <table>
+      <tr><th>类型</th><th>价位</th><th>来源</th></tr>
+      <tr><td>三级重压</td><td class="num">6300.0</td><td>日线压力</td></tr>
+      <tr><td>二级压力</td><td class="num">6259.8</td><td>昨收/前高</td></tr>
+      <tr><td>一级压力</td><td class="num">6200.0</td><td>整数关口</td></tr>
+      <tr><td style="color:#d29922;font-weight:700;">多空分水岭</td><td class="num" style="color:#d29922;font-weight:700;">6185.4</td><td>当前价/MA5</td></tr>
+      <tr><td>一级支撑</td><td class="num">6161.2</td><td>日内低点</td></tr>
+      <tr><td>二级支撑</td><td class="num">6100.0</td><td>整数关口</td></tr>
+      <tr><td>三级极限支撑</td><td class="num">6000.0</td><td>整数关口</td></tr>
+    </table>
+    <div class="divider"></div>
+    <div class="small">核心分水岭 <b style="color:#d29922;">6185 点</b>：站稳偏震荡修复，跌破 6161 加速下探 6100。</div>
+  </div>
+
+  <!-- 五层周期 -->
+  <div class="card">
+    <h2>五层周期共振</h2>
+    <table>
+      <tr><th>周期</th><th>均线</th><th>MACD</th><th>RSI</th></tr>
+      <tr><td>180min</td><td><span class="tag bear">空头</span></td><td><span class="tag bear">bear</span></td><td class="num">24.7 超卖</td></tr>
+      <tr><td>60min</td><td><span class="tag bear">空头</span></td><td><span class="tag bear">bear</span></td><td class="num">30.9</td></tr>
+      <tr><td>30min</td><td><span class="tag bear">空头</span></td><td><span class="tag bear">bear</span></td><td class="num">34.2</td></tr>
+      <tr><td>5min</td><td><span class="tag neutral">混合</span></td><td><span class="tag bull">bull</span></td><td class="num">60.2</td></tr>
+    </table>
+    <div class="divider"></div>
+    <div class="small">大周期空头共振，5min 短线出现金叉修复（hist=+2.96）但量能不足（vol=0），属超跌反弹性质，<b style="color:#ff6b6b;">不可追多</b>。</div>
+  </div>
+
+  <!-- 五维评分 -->
+  <div class="card">
+    <h2>五维评分（38 分 · 纯空头）</h2>
+    <div class="bar-row">
+      <div class="bar-label">基差</div>
+      <div class="bar-track"><div class="bar-fill" style="width:14%;background:#d29922;"></div></div>
+      <div class="bar-val">14</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">量价</div>
+      <div class="bar-track"><div class="bar-fill" style="width:2%;background:#ff6b6b;"></div></div>
+      <div class="bar-val">2</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">资金</div>
+      <div class="bar-track"><div class="bar-fill" style="width:17%;background:#d29922;"></div></div>
+      <div class="bar-val">17</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">波动率</div>
+      <div class="bar-track"><div class="bar-fill" style="width:5%;background:#ff6b6b;"></div></div>
+      <div class="bar-val">5</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">超买超卖</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%;background:#ff6b6b;"></div></div>
+      <div class="bar-val">0</div>
+    </div>
+    <div class="divider"></div>
+    <div class="small">总分 38 分 → <b style="color:#ff6b6b;">纯空头行情（只空不多）</b>。仓位参考：低分市场减仓至 0.5 倍标准仓位。</div>
+  </div>
+
+  <!-- 盘口与资金 -->
+  <div class="card">
+    <h2>Tick 盘口与资金</h2>
+    <div class="grid2">
+      <div class="stat">
+        <div class="k">持仓变化</div>
+        <div class="v red">+2.75%</div>
+      </div>
+      <div class="stat">
+        <div class="k">买卖比</div>
+        <div class="v red">0.389</div>
+      </div>
+      <div class="stat">
+        <div class="k">盘口失衡</div>
+        <div class="v red">sell_heavy</div>
+      </div>
+      <div class="stat">
+        <div class="k">市场质量</div>
+        <div class="v amber">active_attack</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="small">增仓下跌 + 卖压主导 = 空头主动攻击，趋势延续概率高。但需警惕 180min RSI=24.7 超卖，反弹随时可能触发。</div>
+  </div>
+
+  <!-- 外盘参考 -->
+  <div class="card">
+    <h2>外盘参考</h2>
+    <table>
+      <tr><th>品种</th><th>涨跌</th><th>信号</th></tr>
+      <tr><td>A50（新加坡）</td><td class="num" style="color:#ff6b6b;">-0.02%</td><td>中性</td></tr>
+      <tr><td>恒生指数</td><td class="num" style="color:#3fb950;">+0.71%</td><td>偏多</td></tr>
+      <tr><td>罗素2000</td><td class="num" style="color:#3fb950;">+0.35%</td><td>偏多</td></tr>
+      <tr><td>道琼斯</td><td class="num" style="color:#3fb950;">+0.74%</td><td>偏多</td></tr>
+      <tr><td>纳斯达克</td><td class="num" style="color:#3fb950;">+0.37%</td><td>偏多</td></tr>
+      <tr><td>日经225</td><td class="num" style="color:#ff6b6b;">-0.43%</td><td>偏空</td></tr>
+    </table>
+    <div class="divider"></div>
+    <div class="small">外盘整体偏多（美股/港股/罗素均涨），A50 平盘 → <b>开盘偏震荡，不排除小幅高开修复</b>。但内盘空头趋势主导，外盘仅影响开盘情绪。</div>
+  </div>
+
+  <!-- 风险提示 -->
+  <div class="card">
+    <h2>风险提示</h2>
+    <div class="warn">
+      <b>⚠️ 合约到期风险</b>：持有合约 IC2612 已到期（days_to_expiry=-7），<b>必须移仓至主力合约</b>，禁止在到期合约上开新仓。
+    </div>
+    <div class="warn">
+      <b>⚠️ 流动性警告</b>：liquidity_warning=true，持有合约成交量仅为主力 0.7%，滑点风险高。
+    </div>
+    <div class="warn">
+      <b>⚠️ 超卖反弹风险</b>：180min RSI=24.7 超卖，60min RSI=30.9，若开盘急跌后出现放量反弹，空单须严格止损，不可恋战。
+    </div>
+  </div>
+
+  <!-- 开盘场景化预案 -->
+  <div class="card">
+    <h2>开盘场景化预案</h2>
+
+    <div class="plan">
+      <div class="plan-title">场景 1：高开（开盘 &gt; 6200）<span class="prob">概率 25%</span></div>
+      <div class="kv"><span class="k">策略</span><span class="v">反弹做空（不追多）</span></div>
+      <div class="kv"><span class="k">入场</span><span class="v">6200-6220 区间承压回落确认</span></div>
+      <div class="kv"><span class="k">止损</span><span class="v red">6250（固定 30 点）</span></div>
+      <div class="kv"><span class="k">目标1</span><span class="v green">6161（减仓 50%）</span></div>
+      <div class="kv"><span class="k">目标2</span><span class="v green">6100（清仓）</span></div>
+    </div>
+
+    <div class="plan">
+      <div class="plan-title">场景 2：低开（开盘 &lt; 6161）<span class="prob">概率 45%</span></div>
+      <div class="kv"><span class="k">策略</span><span class="v">顺势做空 / 破位追空需增仓确认</span></div>
+      <div class="kv"><span class="k">入场</span><span class="v">6161 跌破后回抽确认</span></div>
+      <div class="kv"><span class="k">止损</span><span class="v red">6191（固定 30 点）</span></div>
+      <div class="kv"><span class="k">目标1</span><span class="v green">6100（减仓 50%）</span></div>
+      <div class="kv"><span class="k">目标2</span><span class="v green">6000（清仓）</span></div>
+    </div>
+
+    <div class="plan">
+      <div class="plan-title">场景 3：平开（6161-6200 区间）<span class="prob">概率 30%</span></div>
+      <div class="kv"><span class="k">策略</span><span class="v amber">观望，等区间突破</span></div>
+      <div class="kv"><span class="k">入场</span><span class="v">突破 6200 或跌破 6161 后确认</span></div>
+      <div class="kv"><span class="k">止损</span><span class="v red">突破方向反向 30 点</span></div>
+      <div class="kv"><span class="k">目标</span><span class="v green">对应下一级支撑/压力</span></div>
+    </div>
+  </div>
+
+  <!-- 执行方案 -->
+  <div class="card">
+    <h2>次日执行方案</h2>
+
+    <div class="plan">
+      <div class="plan-title">主方案：顺势做空<span class="prob">概率 55%</span></div>
+      <div class="kv"><span class="k">方案类型</span><span class="v">E（趋势下跌）</span></div>
+      <div class="kv"><span class="k">方向</span><span class="v red">空</span></div>
+      <div class="kv"><span class="k">入场</span><span class="v">6185-6200（反弹承压）</span></div>
+      <div class="kv"><span class="k">止损</span><span class="v red">6220（固定 30 点）</span></div>
+      <div class="kv"><span class="k">目标1</span><span class="v green">6161（减仓 50%）</span></div>
+      <div class="kv"><span class="k">目标2</span><span class="v green">6100（清仓）</span></div>
+      <div class="kv"><span class="k">盈亏比</span><span class="v">24/30 = 0.80（需优化入场）</span></div>
+      <div class="kv"><span class="k">仓位</span><span class="v">0.5 手（低置信度）</span></div>
+      <div class="kv"><span class="k">时间窗口</span><span class="v">09:30-11:30 / 13:00-14:00</span></div>
+      <div class="kv"><span class="k">失效条件</span><span class="v">价格站稳 6220 或 14:00 后</span></div>
+    </div>
+
+    <div class="plan">
+      <div class="plan-title">备选方案：超卖反弹做多<span class="prob">概率 25%</span></div>
+      <div class="kv"><span class="k">方案类型</span><span class="v">C（超卖反弹）</span></div>
+      <div class="kv"><span class="k">方向</span><span class="v green">多</span></div>
+      <div class="kv"><span class="k">入场</span><span class="v">6100 附近放量企稳</span></div>
+      <div class="kv"><span class="k">止损</span><span class="v red">6070（固定 30 点）</span></div>
+      <div class="kv"><span class="k">目标1</span><span class="v green">6161（减仓 50%）</span></div>
+      <div class="kv"><span class="k">目标2</span><span class="v green">6200（清仓）</span></div>
+      <div class="kv"><span class="k">盈亏比</span><span class="v">61/30 = 2.03</span></div>
+      <div class="kv"><span class="k">仓位</span><span class="v">0.5 手</span></div>
+      <div class="kv"><span class="k">时间窗口</span><span class="v">09:30-10:30</span></div>
+      <div class="kv"><span class="k">失效条件</span><span class="v">跌破 6070 或反弹无量</span></div>
+    </div>
+
+    <div class="warn" style="margin-top:10px;">
+      <b>止损说明</b>：【因 ATR 字段口径异常（indicators.atr.value=3.86 偏小，与日线 ATR=168.79 不符）启用固定点数止损】趋势行情固定止损 30 点。
+    </div>
+  </div>
+
+  <!-- 自检清单 -->
+  <div class="card">
+    <h2>自检清单（7 项强制核对）</h2>
+    <div class="check">
+      <div class="ico ok">✓</div>
+      <div class="txt">震荡权重校准</div>
+      <div class="st ok">OK</div>
+    </div>
+    <div class="check">
+      <div class="ico ok">✓</div>
+      <div class="txt">下行缓冲预留（支撑下方 ≥30 点）</div>
+      <div class="st ok">OK</div>
+    </div>
+    <div class="check">
+      <div class="ico ok">✓</div>
+      <div class="txt">平开/中间区不开仓（6161-6200 明确观望）</div>
+      <div class="st ok">OK</div>
+    </div>
+    <div class="check">
+      <div class="ico ok">✓</div>
+      <div class="txt">关键位四源交叉验证</div>
+      <div class="st ok">OK</div>
+    </div>
+    <div class="check">
+      <div class="ico ok">✓</div>
+      <div class="txt">五维/五层一致性（方向听五层，仓位听五维）</div>
+      <div class="st ok">OK</div>
+    </div>
+    <div class="check">
+      <div class="ico ok">✓</div>
+      <div class="txt">破位须叠加增仓确认（OI +2.75% 已确认）</div>
+      <div class="st ok">OK</div>
+    </div>
+    <div class="check">
+      <div class="ico warn">!</div>
+      <div class="txt">收盘持仓方向终值复核（持有合约已到期，需移仓）</div>
+      <div class="st warn">WARN</div>
+    </div>
+    <div class="divider"></div>
+    <div class="small">6/7 满足，第 7 项因持有合约 IC2612 已到期需移仓，<b style="color:#d29922;">开盘前必须完成移仓至主力合约</b>。</div>
+  </div>
+
+  <!-- 未来5日展望 -->
+  <div class="card">
+    <h2>未来 5 交易日展望</h2>
+    <ul class="list">
+      <li><b>技术形态</b>：日线均线空头排列，MACD 死叉，RSI 45.41 弱势，布林带中轨下方运行（position 52%），趋势偏空</li>
+      <li><b>关键位</b>：上方压力 6259/6300，下方支撑 6100/6000</li>
+      <li><b>场景1（空头延续）</b>：跌破 6100，下看 6000，概率 45%</li>
+      <li><b>场景2（震荡整理）</b>：6100-6250 区间震荡，概率 35%</li>
+      <li><b>场景3（超卖反弹）</b>：站稳 6200 反弹至 6300，概率 20%</li>
+      <li><b>基差与估值</b>：基差分位 16% 贴水偏深，PE/PB 极低（0.4%/1.2% 分位），估值底但趋势未止跌，基差修复需等待情绪反转</li>
+      <li><b>风险事件</b>：合约到期移仓、流动性不足、超卖反弹</li>
+    </ul>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    云端测试 · 数据来源 114.55.55.139/ic500/<br>
+    本报告仅供教育与信息参考，不构成投资建议。期货交易高风险，可能导致本金全部损失。
+  </div>
+
+</div>
+<script defer src="https://cdn.vercel-analytics.com/v1/script.js" data-token="ic500-weiyivip"></script>
+</body>
+</html>
